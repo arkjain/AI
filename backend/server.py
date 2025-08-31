@@ -74,8 +74,15 @@ class NetworkPacketCreate(BaseModel):
     payload_length: int
 
 class ThreatAlert(BaseModel):
-    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
-    timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    id: str = Field(default=None)
+    timestamp: datetime = Field(default=None)
+    
+    def __init__(self, **data):
+        if 'id' not in data or data['id'] is None:
+            data['id'] = str(uuid.uuid4())
+        if 'timestamp' not in data or data['timestamp'] is None:
+            data['timestamp'] = datetime.now(timezone.utc)
+        super().__init__(**data)
     alert_type: str  # "high_anomaly", "suspicious_pattern", "port_scan"
     severity: str  # "low", "medium", "high", "critical"
     description: str
