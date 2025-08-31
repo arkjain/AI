@@ -225,6 +225,8 @@ async def process_packet_batch(packets_data):
         
         # Create packet object
         packet = NetworkPacket(
+            id=str(uuid.uuid4()),
+            timestamp=datetime.now(timezone.utc),
             **packet_data,
             is_anomaly=is_anomaly,
             anomaly_score=anomaly_score
