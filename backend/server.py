@@ -239,6 +239,8 @@ async def process_packet_batch(packets_data):
         # Create alert if high anomaly score
         if anomaly_score > 0.8:
             alert = ThreatAlert(
+                id=str(uuid.uuid4()),
+                timestamp=datetime.now(timezone.utc),
                 alert_type="high_anomaly",
                 severity="high" if anomaly_score > 0.9 else "medium",
                 description=f"High anomaly score detected from {packet.src_ip}",
