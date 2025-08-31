@@ -43,8 +43,15 @@ is_monitoring = False
 
 # Pydantic Models
 class NetworkPacket(BaseModel):
-    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
-    timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    id: str = Field(default=None)
+    timestamp: datetime = Field(default=None)
+    
+    def __init__(self, **data):
+        if 'id' not in data or data['id'] is None:
+            data['id'] = str(uuid.uuid4())
+        if 'timestamp' not in data or data['timestamp'] is None:
+            data['timestamp'] = datetime.now(timezone.utc)
+        super().__init__(**data)
     src_ip: str
     dst_ip: str
     src_port: int
